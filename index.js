@@ -31,6 +31,7 @@ app.use( session({
 }));
 
 app.use('/users', require('./routes/userRoutes'));
+app.use('/board', require('./routes/boardRoutes'));
 
 app.listen(PORT, '0.0.0.0', ()=> {
     console.log(`Server is running on port:${PORT}`);

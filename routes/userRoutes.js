@@ -1,10 +1,10 @@
-const express = require( express );
+const express = require("express");
 
 const router = express.Router();
 
-router.rute('/reg')
+router.route('/reg')
 .get((req,res)=>{
-    res.render( register );
+    res.render("register");
 })
 .post(async(req,res)=>{
     const {userid, passwd, name, email} = req.body;

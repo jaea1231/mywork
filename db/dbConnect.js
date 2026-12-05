@@ -12,3 +12,4 @@ const dbConfig = {
 };
 
 const connPool = mysql.createPool(dbConfig);
+module.exports = connPool;

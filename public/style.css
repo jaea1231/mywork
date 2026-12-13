@@ -1,0 +1,66 @@
+body {
+    background-color: #f2f2f2;
+    font-family: '맑은 고딕';
+    text-align: center;
+}
+
+h1 {
+    color: #333333;
+    margin-top: 50px;
+}
+
+table {
+    margin: 20px auto;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th {
+    background-color: #4a6fa5;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    border: 1px solid #dddddd;
+    padding: 10px;
+}
+
+input {
+    padding: 7px;
+    margin: 3px;
+}
+
+textarea {
+    padding: 7px;
+}
+
+input[type="submit"] {
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+input[type="reset"] {
+    background-color: #777777;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+input[type="button"] {
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+a {
+    color: #4a6fa5;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}

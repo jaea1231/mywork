@@ -55,7 +55,7 @@ router.route('/login')
         let name = rows[0].name;
         req.session.userid = userid;
         req.session.name = name;
-        return res.render('login_res',{error:false, name: name});
+        return res.redirect('/board/list');
     } catch(err) {
         console.error('쿼리 실행 오류:', err);
         return res.status(400).send('쿼리 실행 오류');
@@ -70,6 +70,17 @@ router.route('/info')
         return res.status(401).send('로그인이 필요합니다.')
     }
     return res.status(200).send(`사용자 정보: ${userid} / ${name}`);
+});
+
+// 로그아웃
+router.route('/logout')
+.post((req,res)=>{
+    req.session.destroy((err)=>{
+        if(err){
+            return res.status(500).send('로그아웃 오류');
+        }
+        return res.redirect('/users/login');
+    });
 });
 
 module.exports = router;

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글보기</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <style>
     table { width: 500px; }
@@ -29,18 +30,20 @@
             </tr>
             <tr>
                 <td>내용</td>
-                <!-- %= 을 %-로 수정하면 html 출력 -->
-                <!-- %- include('file') % -->
-                <td><%- row.content %></td>
+                <td style="white-space: pre-wrap;"><%= row.content %></td>
             </tr>
         </table>
         <table>
+            <!-- 작성자만 수정, 삭제 버튼 표시 -->
+            <% if(userid == row.userid) { %>
             <tr>
                 <td width="50%"><a href="/board/edit/<%= row.idx %>">[수정]</a></td>
                 <td><a href="/board/del/<%= row.idx %>">[삭제]</a></td>
             </tr>
+            <% } %>
             <tr>
-                <td colspan="2"><a href="/board/list">[목록]</a></td>
+                <!-- 원래 목록 페이지로 이동 -->
+                <td colspan="2"><a href="/board/list/<%= page %>">[목록]</a></td>
             </tr>
         </table>
 </body>

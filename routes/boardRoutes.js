@@ -83,7 +83,7 @@ router.route('/view/:idx')
 
     try{
         // 작성자가 아닌 경우 조회수 증가
-        let sql = `update board set hit=hit+1 where idx=? and userid<>?`;
+        let sql = `update board set hit=hit+1 where idx=? and userid!=?`;
         await dbConn.query(sql, [idx, userid]);
 
         // 글 조회
